@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Security
+
+- Update Go to version 1.26.11 (fixes GO-2026-6859 in `net/http`)
+- Update indirect dependency `github.com/klauspost/compress` to version 1.20.2 (fixes GO-2026-6865)
+
 ## [v4.0.0] - 2026-10-29
 
 ### Added
