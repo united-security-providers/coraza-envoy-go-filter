@@ -1,6 +1,6 @@
 module coraza-waf
 
-go 1.26.10
+go 1.26.11
 
 require (
 	github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2
@@ -42,7 +42,7 @@ require (
 	github.com/gotnospirit/messageformat v0.0.0-20221001023931-dfe49f1eb092 // indirect
 	github.com/kaptinlin/go-i18n v0.1.4 // indirect
 	github.com/kaptinlin/jsonschema v0.4.6 // indirect
-	github.com/klauspost/compress v1.18.7 // indirect
+	github.com/klauspost/compress v1.20.2 // indirect
 	github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e // indirect
 	github.com/magefile/mage v1.17.0 // indirect
 	github.com/magiconair/properties v1.18.12 // indirect
