@@ -1,6 +1,6 @@
 services:
   otelcol:
-    image: otel/opentelemetry-collector-contrib:0.165.0
+    image: otel/opentelemetry-collector-contrib:0.166.0
     command: ["--config=/etc/otelcol/otelcol.yaml"]
     volumes:
       - ./example/otelcol/otelcol.yaml:/etc/otelcol/otelcol.yaml:ro
