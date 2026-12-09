@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Expose WAF interruption details (rule ID, action, phase, status, message) as dynamic metadata under the `coraza-waf` namespace so the OTel access log can report them as `waf.*` attributes ([#169](https://github.com/united-security-providers/coraza-envoy-go-filter/pull/169)).
+
 ### Security
 
 - Update Go to version 1.26.11 (fixes GO-2026-6859 in `net/http`)
