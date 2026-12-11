@@ -487,3 +487,14 @@ func TestE2ERedirectLocationHeaderWithStatus(t *testing.T) {
 	require.Contains(t, headers, "Location")
 	require.Equal(t, "/anything", headers.Get("Location"))
 }
+
+func TestE2EHostDirectiveMapCaseInsensitive(t *testing.T) {
+	for _, host := range []string{"REDIRECT.example.com", "Redirect.Example.Com", "Redirect.Example.Com:10000"} {
+		t.Run(host, func(t *testing.T) {
+			backendLogs.Reset()
+			_, _, headers := checkRequest(t, host, envoyEndpoint+"/test-redirect", http.MethodGet, http.StatusFound, true, "", false)
+			require.Equal(t, "/anything", headers.Get("Location"))
+			checkNotInLogs(t, http.MethodGet, "/test-redirect")
+		})
+	}
+}

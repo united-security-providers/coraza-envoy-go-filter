@@ -315,12 +315,13 @@ func (f *Filter) initializeTx(logger logging.Logger, headerMap api.RequestHeader
 	}
 	waf := f.Config.WafMaps[f.Config.DefaultDirective]
 	wafFound := false
-	ruleName, ok := f.Config.HostDirectiveMap[host]
+	lookupHost := strings.ToLower(host)
+	ruleName, ok := f.Config.HostDirectiveMap[lookupHost]
 	if ok {
 		wafFound = true
 		waf = f.Config.WafMaps[ruleName]
 	} else {
-		hostWithoutPort, _, err := net.SplitHostPort(host)
+		hostWithoutPort, _, err := net.SplitHostPort(lookupHost)
 		if err == nil {
 			ruleName, ok = f.Config.HostDirectiveMap[hostWithoutPort]
 			if ok {
