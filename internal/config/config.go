@@ -55,6 +55,22 @@ func (p Parser) Parse(any *anypb.Any, callbacks api.ConfigCallbackHandler) (any,
 	}
 	v := configStruct.Value
 	var config Configuration
+	config.LogFormat = logging.FormatText
+	logFormatString, logFormatSet := v.AsMap()["log_format"].(string)
+	if logFormatSet {
+		switch format := logging.LogFormat(strings.ToLower(logFormatString)); format {
+		case logging.FormatJson, logging.FormatText, logging.FormatFtw:
+			config.LogFormat = format
+		default:
+			return nil, fmt.Errorf("invalid log_format. Only '%s' and '%s' is supported", logging.FormatJson, logging.FormatText)
+		}
+	}
+	logging.Init(config.LogFormat)
+	logFormat = config.LogFormat
+	logger := logging.GetLogger().With("phase", "config-parsing")
+	if !logFormatSet {
+		logger.Info("No log_format provided. Using default 'text'")
+	}
 	json := jsoniter.ConfigCompatibleWithStandardLibrary
 
 	if useRe2, ok := v.AsMap()["use_re2"].(bool); !ok || useRe2 {
@@ -113,6 +129,7 @@ func (p Parser) Parse(any *anypb.Any, callbacks api.ConfigCallbackHandler) (any,
 		// read host_directives_map as a YAML map
 		if hostDirectiveMapRaw, ok := v.AsMap()["host_directive_map"].(map[string]interface{}); ok {
 			hostDirectiveMap := make(HostDirectiveMap, len(hostDirectiveMapRaw))
+			originalHosts := make(map[string]string, len(hostDirectiveMapRaw))
 			for host, ruleRaw := range hostDirectiveMapRaw {
 				rule, ok := ruleRaw.(string)
 				if !ok {
@@ -122,7 +139,12 @@ func (p Parser) Parse(any *anypb.Any, callbacks api.ConfigCallbackHandler) (any,
 				if !ok {
 					return nil, fmt.Errorf("the referenced directive '%s' for host %s does not exist", rule, host)
 				}
-				hostDirectiveMap[host] = rule
+				lowerHost := strings.ToLower(host)
+				if otherHost, exists := originalHosts[lowerHost]; exists {
+					logger.Warn("host_directive_map contains hosts that differ only in case", "used_host", host, "ignored_host", otherHost)
+				}
+				originalHosts[lowerHost] = host
+				hostDirectiveMap[lowerHost] = rule
 			}
 			config.HostDirectiveMap = hostDirectiveMap
 		} else {
@@ -130,22 +152,6 @@ func (p Parser) Parse(any *anypb.Any, callbacks api.ConfigCallbackHandler) (any,
 		}
 	}
 
-	logging.Init(logging.FormatText)
-	logger := logging.GetLogger().With("phase", "config-parsing")
-	// read log format
-	if logFormatString, ok := v.AsMap()["log_format"].(string); ok {
-		switch format := logging.LogFormat(strings.ToLower(logFormatString)); format {
-		case logging.FormatJson, logging.FormatText, logging.FormatFtw:
-			config.LogFormat = format
-		default:
-			return nil, fmt.Errorf("invalid log_format. Only '%s' and '%s' is supported", logging.FormatJson, logging.FormatText)
-		}
-	} else {
-		config.LogFormat = logging.FormatText
-		logger.Info("No log_format provided. Using default 'text'")
-	}
-
-	logFormat = config.LogFormat
 	return &config, nil
 }
 
