@@ -9,6 +9,7 @@
 
 - Update Go to version 1.26.11 (fixes GO-2026-6859 in `net/http`)
 - Update indirect dependency `github.com/klauspost/compress` to version 1.20.2 (fixes GO-2026-6865)
+- Match `host_directive_map` entries case-insensitively, so a request can no longer bypass its host's directive by changing the case of the Host header
 
 ## [v4.0.0] - 2026-10-29
 
