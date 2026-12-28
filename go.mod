@@ -4,8 +4,8 @@ go 1.26.12
 
 require (
 	github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2
-	github.com/corazawaf/coraza-wasilibs v0.3.0
-	github.com/corazawaf/coraza/v3 v3.8.1
+	github.com/corazawaf/coraza-wasilibs v0.4.0
+	github.com/corazawaf/coraza/v3 v3.9.0
 	github.com/envoyproxy/envoy v1.40.2
 	github.com/google/uuid v1.6.0
 	github.com/json-iterator/go v1.1.12
@@ -25,7 +25,7 @@ require (
 	github.com/containerd/errdefs/pkg v0.3.0 // indirect
 	github.com/containerd/log v0.1.0 // indirect
 	github.com/containerd/platforms v0.2.1 // indirect
-	github.com/corazawaf/libinjection-go v0.3.3 // indirect
+	github.com/corazawaf/libinjection-go v0.3.7 // indirect
 	github.com/cpuguy83/dockercfg v0.3.2 // indirect
 	github.com/distribution/reference v0.6.0 // indirect
 	github.com/docker/go-connections v0.8.2 // indirect
@@ -71,8 +71,9 @@ require (
 	github.com/tklauser/numcpus v0.12.0 // indirect
 	github.com/valllabh/ocsf-schema-golang v1.0.3 // indirect
 	github.com/wasilibs/go-aho-corasick v0.6.0 // indirect
-	github.com/wasilibs/go-libinjection v0.5.0 // indirect
-	github.com/wasilibs/go-re2 v1.6.0 // indirect
+	github.com/wasilibs/go-libinjection v0.7.1 // indirect
+	github.com/wasilibs/go-re2 v1.8.0 // indirect
+	github.com/wasilibs/wazero-helpers v0.0.0-20240620070341-3dff1577cd52 // indirect
 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.69.0 // indirect
